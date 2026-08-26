@@ -1,6 +1,8 @@
+
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
+import "./Dashboard.css";
 
 interface Habit {
   id: string;
@@ -23,9 +25,14 @@ function Dashboard() {
   const [habitDescription, setHabitDescription] = useState("");
   const [creating, setCreating] = useState(false);
 
-  const [completingHabitId, setCompletingHabitId] = useState<string | null>(
-    null
-  );
+  const [completingHabitId, setCompletingHabitId] =
+    useState<string | null>(null);
+
+  const [editingHabitId, setEditingHabitId] =
+    useState<string | null>(null);
+
+  const [deletingHabitId, setDeletingHabitId] =
+    useState<string | null>(null);
 
   const userString = localStorage.getItem("user");
   const user = userString ? JSON.parse(userString) : null;
@@ -124,6 +131,101 @@ function Dashboard() {
       );
     } finally {
       setCompletingHabitId(null);
+    }
+  };
+
+  // Edit habit
+  const handleEditHabit = async (habit: Habit) => {
+    const newName = window.prompt(
+      "Enter habit name:",
+      habit.name
+    );
+
+    if (newName === null) {
+      return;
+    }
+
+    if (!newName.trim()) {
+      setError("Habit name cannot be empty.");
+      return;
+    }
+
+    const newDescription = window.prompt(
+      "Enter habit description:",
+      habit.description || ""
+    );
+
+    if (newDescription === null) {
+      return;
+    }
+
+    try {
+      setEditingHabitId(habit.id);
+      setError("");
+
+      const response = await api.put(
+        `/habits/${habit.id}`,
+        {
+          name: newName.trim(),
+          description:
+            newDescription.trim() || null,
+        }
+      );
+
+      const updatedHabit = response.data.data;
+
+      setHabits((currentHabits) =>
+        currentHabits.map((currentHabit) =>
+          currentHabit.id === habit.id
+            ? {
+                ...currentHabit,
+                ...updatedHabit,
+              }
+            : currentHabit
+        )
+      );
+    } catch (error: any) {
+      console.error("Error updating habit:", error);
+
+      setError(
+        error.response?.data?.message ||
+          "Unable to update habit."
+      );
+    } finally {
+      setEditingHabitId(null);
+    }
+  };
+
+  // Delete habit
+  const handleDeleteHabit = async (habitId: string) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this habit?"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    try {
+      setDeletingHabitId(habitId);
+      setError("");
+
+      await api.delete(`/habits/${habitId}`);
+
+      setHabits((currentHabits) =>
+        currentHabits.filter(
+          (habit) => habit.id !== habitId
+        )
+      );
+    } catch (error: any) {
+      console.error("Error deleting habit:", error);
+
+      setError(
+        error.response?.data?.message ||
+          "Unable to delete habit."
+      );
+    } finally {
+      setDeletingHabitId(null);
     }
   };
 
@@ -263,6 +365,7 @@ function Dashboard() {
 
                 <div className="habit-actions">
 
+                  {/* Complete */}
                   <button
                     onClick={() =>
                       handleCompleteHabit(habit.id)
@@ -279,12 +382,32 @@ function Dashboard() {
                       : "Complete"}
                   </button>
 
-                  <button>
-                    Edit
+                  {/* Edit */}
+                  <button
+                    onClick={() =>
+                      handleEditHabit(habit)
+                    }
+                    disabled={
+                      editingHabitId === habit.id
+                    }
+                  >
+                    {editingHabitId === habit.id
+                      ? "Updating..."
+                      : "Edit"}
                   </button>
 
-                  <button>
-                    Delete
+                  {/* Delete */}
+                  <button
+                    onClick={() =>
+                      handleDeleteHabit(habit.id)
+                    }
+                    disabled={
+                      deletingHabitId === habit.id
+                    }
+                  >
+                    {deletingHabitId === habit.id
+                      ? "Deleting..."
+                      : "Delete"}
                   </button>
 
                 </div>
@@ -300,3 +423,4 @@ function Dashboard() {
 }
 
 export default Dashboard;
+

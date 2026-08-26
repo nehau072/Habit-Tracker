@@ -1,0 +1,367 @@
+.dashboard-container {
+  min-height: 100vh;
+  background: #0b1f3a;
+  color: #1f2937;
+}
+
+/* Header */
+
+.dashboard-header {
+  background: #ffffff;
+  border-bottom: 1px solid #dbe4f0;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0b1f3a;
+}
+
+.dashboard-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dashboard-header button {
+  border: none;
+  background: #0b1f3a;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.dashboard-header button:hover {
+  background: #123d70;
+}
+
+/* Main content */
+
+.dashboard-content {
+  width: min(1100px, 88%);
+  margin: 0 auto;
+  padding: 40px 0 60px;
+}
+
+/* Dashboard title */
+
+.dashboard-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.dashboard-title h2 {
+  margin: 0;
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.dashboard-title p {
+  margin: 8px 0 0;
+  color: #dbe4f0;
+}
+
+.dashboard-title > button {
+  border: none;
+  background: #ffffff;
+  color: #0b1f3a;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.dashboard-title > button:hover {
+  background: #e8eef6;
+}
+
+/* Create habit form */
+
+.create-habit-form {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.create-habit-form h3 {
+  margin: 0 0 20px;
+  font-size: 20px;
+  color: #0b1f3a;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b1f3a;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #123d70;
+  box-shadow: 0 0 0 3px rgba(18, 61, 112, 0.12);
+}
+
+.form-group textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.create-habit-form > button {
+  border: none;
+  background: #0b1f3a;
+  color: #ffffff;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.create-habit-form > button:hover {
+  background: #123d70;
+}
+
+.create-habit-form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Error */
+
+.error-message {
+  background: #fff5f5;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Habits grid */
+
+.habits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Habit card */
+
+.habit-card {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.habit-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.habit-card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #0b1f3a;
+}
+
+.habit-card > p {
+  margin: 0 0 20px;
+  color: #64748b;
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* Habit buttons */
+
+.habit-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.habit-actions button {
+  border: none;
+  padding: 9px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+/* Complete */
+
+.habit-actions button:first-child {
+  background: #0b1f3a;
+  color: #ffffff;
+}
+
+.habit-actions button:first-child:hover {
+  background: #123d70;
+}
+
+.habit-actions button:first-child:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Edit */
+
+.habit-actions button:nth-child(2) {
+  background: #e8eef6;
+  color: #0b1f3a;
+}
+
+.habit-actions button:nth-child(2):hover {
+  background: #dbe4f0;
+}
+
+/* Delete */
+
+.habit-actions button:nth-child(3) {
+  background: #fff5f5;
+  color: #dc2626;
+}
+
+.habit-actions button:nth-child(3):hover {
+  background: #fee2e2;
+}
+
+/* Empty state */
+
+.empty-state {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.empty-state h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: #0b1f3a;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #64748b;
+}
+
+/* Loading */
+
+.dashboard-content > p:not(.error-message) {
+  color: #dbe4f0;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 18px 5%;
+  }
+
+  .dashboard-header h1 {
+    font-size: 22px;
+  }
+
+  .dashboard-content {
+    width: 90%;
+    padding-top: 30px;
+  }
+
+  .dashboard-title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-title h2 {
+    font-size: 26px;
+  }
+
+  .dashboard-title > button {
+    width: 100%;
+  }
+
+  .habits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-header button {
+    width: 100%;
+  }
+
+  .dashboard-content {
+    width: 92%;
+  }
+
+  .create-habit-form {
+    padding: 18px;
+  }
+
+  .habit-card {
+    padding: 18px;
+  }
+
+  .habit-actions {
+    flex-direction: column;
+  }
+
+  .habit-actions button {
+    width: 100%;
+  }
+}
